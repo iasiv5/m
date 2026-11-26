@@ -2,6 +2,15 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.7] - 2026-11-26
+
+### Changed
+
+- Synced the `domain-modeling` skill: glossary entry definitions now bold other glossary terms they reference (e.g. an `Invoice` definition mentions an **Order** and its **Customer**), and the format rules gained a matching guideline on bolding cross-referenced terms inside a definition.
+- Updated the `writing-plans` skill: the plan-quality criteria now require every code block that lands in the repository to be a self-contained unit — append-style blocks end on a complete statement, replace-style blocks give the original text being replaced right next to the replacement, and fixtures the block depends on (fixed clock, injection, imports) are written into the block itself, so copying the code alone is enough to run it.
+- Extended the `writing-plans` self-review reference with two blocking checks — repo-state assertions must carry verification evidence (command output or `file:line`), and each code block must run when copied on its own — plus two matching final-checklist items.
+- Bumped the published plugin version metadata to `5.8.7` in both the plugin manifest and marketplace entry.
+
 ## [5.8.6] - 2026-11-12
 
 ### Changed
