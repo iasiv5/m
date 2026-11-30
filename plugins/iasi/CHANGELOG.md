@@ -2,6 +2,16 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.8] - 2026-11-30
+
+### Changed
+
+- Adapted the skill sync configuration to the new `iasiv5/skills` repository layout: the upstream moved every skill from root-level directories into a `skills/` subdirectory (commit `df8a7a8`, 479-file rename), so all nine `subdir` entries in `.your-skill-collection.json` now point at `skills/<name>`. Before the fix, `update.sh` skipped every skill with "子目录不存在" and still exited 0.
+- Synced the `domain-modeling` skill (the only one with upstream content drift since 5.8.7): ADR-FORMAT.md drops the optional Status frontmatter suggestion and adds a "When a decision changes" section — when code moves on from an ADR, write a new ADR, list the old approach under Considered Options, and delete the old ADR.
+- Hardened `update.sh`: any failed skill now makes the run exit non-zero (previously the ✗ lines were printed but the script still exited 0), and the header comment describes the `skills/<name>` upstream layout.
+- Corrected the README wording in both the marketplace root and the plugin page: `writing-plans` and `handoff` are upstream-synced like the other seven skills (their `agents/interface.yaml` host adaptations landed upstream long ago), no longer described as "locally adapted".
+- Bumped the published plugin version metadata to `5.8.8` in both the plugin manifest and marketplace entry.
+
 ## [5.8.7] - 2026-11-26
 
 ### Changed

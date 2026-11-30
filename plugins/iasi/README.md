@@ -4,13 +4,12 @@
 
 它包含以下可复用资产：
 
-- 2 个本地适配 skills：`writing-plans`、`handoff`
-- 7 个上游同步 skills：`grilling`、`codebase-design`、`domain-modeling`、`grill-with-docs`、`improve-codebase-architecture`、`retro`、`writing-for-agents`
+- 9 个上游同步 skills（统一经 `iasiv5/skills` 同步；`writing-plans`、`handoff` 源自早期本地适配，适配已回流上游）：`writing-plans`、`handoff`、`grilling`、`codebase-design`、`domain-modeling`、`grill-with-docs`、`improve-codebase-architecture`、`retro`、`writing-for-agents`
 - `goal-driven` command prompt
 - `copilot-thought-logging` workspace-wide instruction
 - `hooks/hooks.json` 空 hooks 占位文件
 
-本地适配的两个 skills 用于实施计划和交接；上游同步的七个 skills 保持原版英文标准 SKILL.md，覆盖方案拷打、深模块设计、领域建模、架构改进、复盘和 agent 文档写作等场景。`goal-driven` 命令是纯模板组装器：把用户给出的 goal 与可验证 criteria 组装成一份可部署的 Goal-Driven master/subagent 提示词（含可验证性门禁；组装器本身不运行循环）。
+九个 skills 统一从 `iasiv5/skills` 上游同步、保持原版英文标准 SKILL.md，其中 `writing-plans` 与 `handoff` 源自早期本地适配（`agents/interface.yaml` 宿主适配已回流上游），覆盖实施计划、交接、方案拷打、深模块设计、领域建模、架构改进、复盘和 agent 文档写作等场景。`goal-driven` 命令是纯模板组装器：把用户给出的 goal 与可验证 criteria 组装成一份可部署的 Goal-Driven master/subagent 提示词（含可验证性门禁；组装器本身不运行循环）。
 
 ## 插件结构
 ```text
@@ -53,7 +52,7 @@
 
 ## 当前边界
 
-- 已包含：9 个 skills（2 本地适配 + 7 上游同步）、1 个 command prompt、1 条 workspace-wide instruction、1 个空 hooks 占位文件；不含 custom agents
+- 已包含：9 个 skills（统一上游同步）、1 个 command prompt、1 条 workspace-wide instruction、1 个空 hooks 占位文件；不含 custom agents
 - 未包含：非空 hooks 实现
 - 未包含：MCP server
 - 未包含：依赖本地绝对安装路径的分发逻辑

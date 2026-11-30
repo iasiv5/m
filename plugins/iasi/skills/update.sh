@@ -3,7 +3,7 @@
 # 用法:
 #   ./update.sh                      # 更新 .your-skill-collection.json 中 skills 字段的所有 skills
 #   ./update.sh codebase-design      # 只更新指定的 skill
-# 注意: skills 字段各条目的 repo 即同步源，已统一为 iasiv5/skills 单一上游（同名顶层目录）；local 字段登记的 skill 手动维护、update.sh 不碰，当前 local 为空，故上述 skills 均由脚本同步
+# 注意: skills 字段各条目的 repo 即同步源，已统一为 iasiv5/skills 单一上游（skills/ 子目录下的同名目录，即 "subdir": "skills/<name>"；上游 df8a7a8 起由仓根迁入 skills/ 子目录）；local 字段登记的 skill 手动维护、update.sh 不碰，当前 local 为空，故上述 skills 均由脚本同步。任一 skill 同步失败即非零退出（防上游结构再变时静默断链）。
 
 set -euo pipefail
 
@@ -132,6 +132,9 @@ replace_skill_dir() {  # $1=stage_dir $2=dest_dir $3=skill_name
 [[ -n "$FILTER" ]] && log "更新 skills: $FILTER" || log "更新所有 skills"
 echo
 
+SYNC_OK=0
+SYNC_FAIL=0
+
 while IFS=$'\t\r' read -r name repo mode payload; do
   printf '  %s\n' "$name"
   dest="$SKILLS_DIR/$name"
@@ -143,6 +146,7 @@ while IFS=$'\t\r' read -r name repo mode payload; do
   printf '    克隆 https://github.com/%s ... ' "$repo"
   repo_dir=$(get_clone "$repo") || {
     rm -rf "$stage"
+    SYNC_FAIL=$((SYNC_FAIL + 1))
     continue
   }
 
@@ -171,6 +175,7 @@ for item in json.loads(sys.argv[1]):
 
     if [[ $local_err -ne 0 ]]; then
       rm -rf "$stage"
+      SYNC_FAIL=$((SYNC_FAIL + 1))
       continue
     fi
   elif [[ -n "$payload" ]]; then
@@ -178,11 +183,13 @@ for item in json.loads(sys.argv[1]):
     if [[ ! -d "$src" ]]; then
       fail "子目录不存在: $payload"
       rm -rf "$stage"
+      SYNC_FAIL=$((SYNC_FAIL + 1))
       continue
     fi
     if ! stage_subdir_contents "$src" "$stage"; then
       fail "复制失败: $name"
       rm -rf "$stage"
+      SYNC_FAIL=$((SYNC_FAIL + 1))
       continue
     fi
   else
@@ -196,10 +203,17 @@ for item in json.loads(sys.argv[1]):
 
   if replace_skill_dir "$stage" "$dest" "$name"; then
     ok
+    SYNC_OK=$((SYNC_OK + 1))
   else
     rm -rf "$stage"
+    SYNC_FAIL=$((SYNC_FAIL + 1))
   fi
 done < <(read_skills)
+
+if (( SYNC_FAIL > 0 )); then
+  fail "同步完成 ${SYNC_OK} 个、失败 ${SYNC_FAIL} 个——任一失败即非零退出，请检查上方 ✗ 行与 .your-skill-collection.json 的 repo/subdir 口径"
+  exit 1
+fi
 
 rm -rf "$TMP_BASE"
 trap - EXIT

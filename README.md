@@ -6,7 +6,7 @@
 
 | 插件 | 包含内容 |
 | --- | --- |
-| `iasi` | 无 custom agents；9 个 skills（2 个本地适配：`writing-plans`/`handoff`；7 个上游同步：`grilling`/`codebase-design`/`domain-modeling`/`grill-with-docs`/`improve-codebase-architecture`/`retro`/`writing-for-agents`）、`goal-driven` 命令、`copilot-thought-logging` instruction，以及 hooks 占位资源 |
+| `iasi` | 无 custom agents；9 个 skills（统一经 `iasiv5/skills` 上游同步：`writing-plans`/`handoff`/`grilling`/`codebase-design`/`domain-modeling`/`grill-with-docs`/`improve-codebase-architecture`/`retro`/`writing-for-agents`）、`goal-driven` 命令、`copilot-thought-logging` instruction，以及 hooks 占位资源 |
 
 ## 仓库结构
 ```text
