@@ -2,6 +2,13 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.9] - 2026-12-04
+
+### Changed
+
+- Synced the `improve-codebase-architecture` skill (the only one with upstream content drift since 5.8.8): the grilling loop step now calls the Skill tool twice — for `grilling` and `domain-modeling` together — once the user picks a candidate, instead of invoking `domain-modeling` as a separate follow-up call to keep the domain model current.
+- Bumped the published plugin version metadata to `5.8.9` in both the plugin manifest and marketplace entry.
+
 ## [5.8.8] - 2026-11-30
 
 ### Changed
