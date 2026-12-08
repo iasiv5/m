@@ -2,6 +2,13 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.10] - 2026-12-08
+
+### Changed
+
+- Synced three skills with upstream content drift since 5.8.9: `domain-modeling` ("single context" now reads "single bounded context, in the DDD sense", linked to Martin Fowler's BoundedContext article), `grilling` (removed the note that a running fact-finding sub-agent only blocks the questions downstream of it — decisions are stated right after the facts rule now), and `retro` (step 1 now reads "style guide to steering files").
+- Bumped the published plugin version metadata to `5.8.10` in both the plugin manifest and marketplace entry.
+
 ## [5.8.9] - 2026-12-04
 
 ### Changed
