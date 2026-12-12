@@ -19,7 +19,8 @@
     "retro":                        {"level": 2, "phase": "misc",   "repo": "iasiv5/skills",     "subdir": "skills/retro", "invokes": ["writing-for-agents"]},
     "grilling":                     {"level": 1, "phase": "sub",    "repo": "iasiv5/skills",     "subdir": "skills/grilling", "note": "被 grill-with-docs / improve-codebase-architecture 自动调用"},
     "domain-modeling":              {"level": 1, "phase": "sub",    "repo": "iasiv5/skills",     "subdir": "skills/domain-modeling", "note": "被 grill-with-docs / improve-codebase-architecture 自动调用"},
-    "codebase-design":              {"level": 1, "phase": "sub",    "repo": "iasiv5/skills",     "subdir": "skills/codebase-design", "note": "被 improve-codebase-architecture 自动调用"}
+    "codebase-design":              {"level": 1, "phase": "sub",    "repo": "iasiv5/skills",     "subdir": "skills/codebase-design", "note": "被 improve-codebase-architecture 自动调用"},
+    "goal-driven":                  {"level": 2, "phase": "misc",   "note": "本地维护的 Goal-Driven 提示词组装器（仅手动调用）"}
   },
-  "local": []
+  "local": ["goal-driven"]
 }

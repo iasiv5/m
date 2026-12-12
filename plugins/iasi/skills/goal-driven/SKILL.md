@@ -1,11 +1,13 @@
 ---
-agent: agent
-description: 组装 lidangzzz Goal-Driven 提示词：进料 goal+criteria → 可验证性门禁 → 输出可部署的完整提示词文本（纯生产者，不自跑循环）。
+name: goal-driven
+description: "组装 lidangzzz Goal-Driven 提示词：进料 goal+criteria → 可验证性门禁 → 输出可部署的完整提示词文本（纯生产者，不自跑循环）。"
+argument-hint: 可直接给出 goal 与验收标准（criteria）；留空则分两步追问
+disable-model-invocation: true
 ---
 
 # Goal-Driven Prompt Assembler (Copilot Entry)
 
-这是 VS Code Copilot 的 `/goal-driven` slash command 入口（以 agent 模式运行，追问在聊天里多轮进行）。
+这是 `/goal-driven` skill 入口（仅由用户显式调用，追问在聊天里多轮进行）。
 
 它是一个**模板组装器（纯生产者）**：把 lidangzzz Goal-Driven 提示词模板，结合用户当场的 goal 与 criteria，组装成一份可直接部署的完整提示词文本。**组装器本身不运行 master/subagent 循环**——循环由用户把产物粘进目标会话后自行启动。
 

@@ -2,6 +2,15 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.11] - 2026-12-12
+
+### Changed
+
+- Migrated `commands/goal-driven.prompt.md` into a manual-only skill at `skills/goal-driven/SKILL.md` with `disable-model-invocation: true` so it no longer consumes `<available_skills>` prompt budget while remaining invocable via `/goal-driven`.
+- Registered `goal-driven` as a local Level II skill (`local: ["goal-driven"]`) in `skills/.your-skill-collection.json` so `update.sh` skips it during upstream syncs.
+- Removed the now-empty `commands/` directory and `"commands"` field from `plugin.json`, and updated root/plugin READMEs accordingly.
+- Bumped the published plugin version metadata to `5.8.11` in both the plugin manifest and marketplace entry.
+
 ## [5.8.10] - 2026-12-08
 
 ### Changed

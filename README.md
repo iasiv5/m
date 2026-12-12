@@ -6,7 +6,7 @@
 
 | 插件 | 包含内容 |
 | --- | --- |
-| `iasi` | 无 custom agents；9 个 skills（统一经 `iasiv5/skills` 上游同步：`writing-plans`/`handoff`/`grilling`/`codebase-design`/`domain-modeling`/`grill-with-docs`/`improve-codebase-architecture`/`retro`/`writing-for-agents`）、`goal-driven` 命令、`copilot-thought-logging` instruction，以及 hooks 占位资源 |
+| `iasi` | 无 custom agents；10 个 skills（9 个经 `iasiv5/skills` 上游同步：`writing-plans`/`handoff`/`grilling`/`codebase-design`/`domain-modeling`/`grill-with-docs`/`improve-codebase-architecture`/`retro`/`writing-for-agents`，外加 1 个本地维护的手动 skill `goal-driven`）、`copilot-thought-logging` instruction，以及 hooks 占位资源 |
 
 ## 仓库结构
 ```text
@@ -40,8 +40,8 @@
 ### 验证
 
 - 打开 Copilot Chat 的插件列表，确认 `iasi` 已启用
-- 输入 `/`，确认可以看到 9 个 skills（`writing-plans`、`handoff`、`grilling`、`codebase-design`、`domain-modeling`、`grill-with-docs`、`improve-codebase-architecture`、`retro`、`writing-for-agents`）以及 `goal-driven` 命令
-- 手动调用一项本地 skill、一项上游 skill，并运行一次 `goal-driven`，确认相关插件资产可正常调用
+- 输入 `/`，确认可以看到 10 个 skills（`writing-plans`、`handoff`、`grilling`、`codebase-design`、`domain-modeling`、`grill-with-docs`、`improve-codebase-architecture`、`retro`、`writing-for-agents`、`goal-driven`）
+- 手动调用一项上游 skill 与本地 skill `/goal-driven`，确认相关插件资产可正常调用
 
 ### 常见问题
 
