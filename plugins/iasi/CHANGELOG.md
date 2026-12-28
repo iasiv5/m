@@ -2,6 +2,13 @@
 
 All notable changes to `iasi` will be documented in this file.
 
+## [5.8.12] - 2026-12-28
+
+### Changed
+
+- Synced three skills with upstream content drift since 5.8.11: `domain-modeling` (new "Qualify generic nouns" section — qualify a generic noun with the concept that owns it when it would mean two things in one context), `grilling` (the closing line now also requires "every fact looked up" before the session is done), and `improve-codebase-architecture` (dropped `securityLevel: "loose"` from the mermaid init in HTML-REPORT.md, and unified skill references from `/codebase-design` to `codebase-design` in both SKILL.md and HTML-REPORT.md).
+- Bumped the published plugin version metadata to `5.8.12` in both the plugin manifest and marketplace entry.
+
 ## [5.8.11] - 2026-12-12
 
 ### Changed

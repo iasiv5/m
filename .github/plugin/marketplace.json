@@ -13,7 +13,7 @@
       "name": "iasi",
       "source": "iasi",
       "description": "GitHub Copilot plugin with ten reusable skills",
-      "version": "5.8.11"
+      "version": "5.8.12"
     }
   ]
 }
